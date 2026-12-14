@@ -187,7 +187,7 @@ Syft adapter. `scanMode` is how you tell which one is running.
 {
   "scanMode": "sidecar",
   "sbomCreatorVersion": "v1.55.0",
-  "cveScannerVersion": "v0.121.0-matching-adaptive",
+  "cveScannerVersion": "v0.121.0-matching-adaptive-policy-1",
   "cveDBVersion": "5e8b0e2c9f",
   "scanTimeout": "5m0s",
   "scannerReadinessTimeout": "1m0s",
@@ -200,6 +200,12 @@ Syft adapter. `scanMode` is how you tell which one is running.
   "externalVEXSources": 1
 }
 ```
+
+The Grype scanner version includes the configured matching mode and a matching-policy
+revision (`-policy-N`). Treat it as an opaque identifier, not a semantic version.
+When the revision changes, previously stored vulnerability manifests are not reused
+for the new policy, even if the SBOM and vulnerability database are unchanged.
+
 
 | Field | Type | Description |
 |-------|------|-------------|

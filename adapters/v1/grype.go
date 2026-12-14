@@ -734,9 +734,13 @@ func checkDBDirWritable(dir string) error {
 	return nil
 }
 
-// Version returns Grype's version which is used to tag CVE manifests
+// Increment when changes to Kubevuln's matching policy can change results
+// without a corresponding Grype, database, or matching-mode version change.
+const grypeMatchingPolicyRevision = "1"
+
+// Version returns the scanner identity used to tag and look up CVE manifests.
 func (g *GrypeAdapter) Version() string {
 	v := tools.PackageVersion("github.com/anchore/grype")
-	v += "-matching-" + string(g.matchingMode)
+	v += "-matching-" + string(g.matchingMode) + "-policy-" + grypeMatchingPolicyRevision
 	return v
 }
